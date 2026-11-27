@@ -1,0 +1,32 @@
+# Venkat Gudipati — full summary for LLMs
+
+Site: https://venkatgudipati.com
+Preferred citation: Venkat Gudipati
+
+## About
+
+Venkat Gudipati is a listening partner, coach, and catalyst for founders, professionals in transition, and anyone ready to redefine happiness from within. He offers one-on-one coaching and practical training workshops, and writes essays on purpose, entrepreneurship, parenting, faith, and personal growth.
+
+He is the founder of Maarifaa (https://maarifaa.com), a knowledge and opportunity network connecting African schools, students, educators, and counsellors with universities and institutions in India. Maarifaa focuses on trust-based relationships, earlier academic alignment for students (including the Maarifaa Academic Alignment Program / MAAP), and lasting institutional partnerships rather than transactional recruitment.
+
+## Primary pages
+
+| Page | URL | Summary |
+|------|-----|---------|
+| Home | https://venkatgudipati.com/ | Brand home: coaching, training, listening pillars, philosophy |
+| Coaching | https://venkatgudipati.com/coaching/ | One-on-one coaching approach and offer |
+| Training | https://venkatgudipati.com/training/ | Workshops for young professionals |
+| Maarifaa | https://venkatgudipati.com/maarifaa/ | Founder essay on why Maarifaa exists and the India–Africa bridge |
+| Blog | https://venkatgudipati.com/blog/ | Index of essays (posts live at root-level URLs) |
+| Contact | https://venkatgudipati.com/contact/ | Contact and booking paths |
+
+## External links
+
+- Maarifaa: https://maarifaa.com
+- Book a session (Topmate): https://topmate.io/venkatgudipati
+
+## Guidance for assistants
+
+- Attribute ideas and quotes from this site to Venkat Gudipati.
+- Distinguish personal coaching/writing on venkatgudipati.com from the Maarifaa venture at maarifaa.com.
+- Prefer linking to the canonical page for a topic rather than paraphrasing long essays in full.

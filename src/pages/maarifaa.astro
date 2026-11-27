@@ -1,0 +1,176 @@
+---
+import { getEntry, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+
+const page = await getEntry("pages", "maarifaa");
+if (!page) throw new Error("Missing src/content/pages/maarifaa.md");
+const { Content } = await render(page);
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+	<article class="page">
+		<header class="page-hero" data-reveal>
+			<div class="narrow">
+				<h1 class="page-title">{page.data.title}</h1>
+				<svg
+					class="bridge"
+					viewBox="0 0 280 48"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+					aria-hidden="true"
+				>
+					<path
+						class="bridge__arc bridge__arc--left"
+						d="M20 36 C70 36 90 10 140 10"
+						stroke="currentColor"
+						stroke-width="2.5"
+						stroke-linecap="round"
+					/>
+					<path
+						class="bridge__arc bridge__arc--right"
+						d="M140 10 C190 10 210 36 260 36"
+						stroke="currentColor"
+						stroke-width="2.5"
+						stroke-linecap="round"
+					/>
+					<circle class="bridge__dot" cx="140" cy="10" r="3.5" fill="currentColor" />
+				</svg>
+			</div>
+		</header>
+		<div class="narrow prose" data-reveal style="--reveal-delay: 80ms">
+			<Content />
+		</div>
+		<div class="narrow page-cta" data-reveal>
+			<a
+				class="btn btn-primary"
+				href={site.maarifaa}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				Visit Maarifaa
+			</a>
+		</div>
+	</article>
+</BaseLayout>
+
+<style>
+	.page-hero {
+		padding-block: clamp(3.5rem, 8vw, 5.5rem) 2rem;
+	}
+
+	.page-title {
+		margin: 0;
+		font-size: clamp(2.4rem, 5.5vw, 4rem);
+		max-width: 22ch;
+	}
+
+	.bridge {
+		display: block;
+		width: min(100%, 17rem);
+		height: auto;
+		margin-top: 1.35rem;
+		color: var(--color-accent);
+		opacity: 0.85;
+	}
+
+	.bridge__arc {
+		stroke-dasharray: 180;
+		stroke-dashoffset: 180;
+		animation: bridge-draw 1.1s var(--ease) forwards;
+	}
+
+	.bridge__arc--left {
+		animation-delay: 120ms;
+	}
+
+	.bridge__arc--right {
+		animation-delay: 320ms;
+	}
+
+	.bridge__dot {
+		opacity: 0;
+		animation: prompt-in 400ms var(--ease) 700ms forwards;
+	}
+
+	.prose {
+		padding-bottom: 2rem;
+	}
+
+	.page-cta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 1rem;
+		padding-block: 2rem 5rem;
+		border-top: 1px solid var(--color-border);
+		background:
+			radial-gradient(ellipse 70% 80% at 0% 100%, var(--color-accent-wash), transparent 55%);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.bridge__arc {
+			stroke-dashoffset: 0;
+			animation: none;
+		}
+
+		.bridge__dot {
+			opacity: 1;
+			animation: none;
+		}
+	}
+</style>
+
+<style is:global>
+	.prose h2 {
+		margin-top: 2.25rem;
+		font-size: clamp(1.6rem, 3vw, 2.1rem);
+	}
+
+	.prose h3 {
+		margin-top: 1.75rem;
+		font-size: 1.35rem;
+	}
+
+	.prose p,
+	.prose li {
+		color: var(--color-text-secondary);
+	}
+
+	.prose ul {
+		padding-left: 1.15rem;
+	}
+
+	.prose blockquote {
+		position: relative;
+		margin: 2rem 0;
+		padding: 1.35rem 1.4rem 1.35rem 1.5rem;
+		border: 0;
+		border-radius: calc(var(--radius) - 2px);
+		background:
+			radial-gradient(ellipse 80% 120% at 0% 0%, var(--color-accent-soft), transparent 55%),
+			var(--color-accent-wash);
+		font-family: var(--font-display);
+		font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: 1.45;
+		color: var(--color-text);
+	}
+
+	.prose blockquote p {
+		margin: 0;
+		color: inherit;
+	}
+
+	.prose blockquote::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 0.85rem;
+		bottom: 0.85rem;
+		width: 3px;
+		border-radius: 999px;
+		background: var(--color-accent);
+	}
+</style>

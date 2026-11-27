@@ -1,0 +1,403 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { home, site } from "../data/site";
+---
+
+<BaseLayout description={home.lead}>
+	<section class="hero" data-hero>
+		<div class="container hero__grid">
+			<div class="hero__copy">
+				<div class="hero__copy-inner">
+					<h1 class="hero__title rise rise-delay-1">{home.headline}</h1>
+					<p class="lead hero__lead rise rise-delay-2">{home.lead}</p>
+					<p
+						class="hero__prompt rise rise-delay-3"
+						data-prompt-rotator
+						aria-live="polite"
+						tabindex="0"
+					>
+						{home.prompts[0]}
+					</p>
+				</div>
+			</div>
+			<figure class="hero__media rise rise-delay-1">
+				<img src={site.portrait} alt={site.portraitAlt} />
+			</figure>
+		</div>
+	</section>
+
+	<section class="section" id="what-i-do" data-reveal>
+		<div class="container">
+			<h2 class="section-title">What I do</h2>
+			<p class="lead intro">
+				If you are a startup founder, a professional in transition, or someone who feels there is more
+				to life than the status quo, I am here to help you unlock your true potential.
+			</p>
+			<ul class="pillars">
+				{
+					home.pillars.map((pillar, index) => (
+						<li style={`--reveal-delay: ${index * 90}ms`} data-reveal>
+							<span class="pillar-num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+							<h3>{pillar.title}</h3>
+							<p>{pillar.body}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<section class="section quote-section section-band" data-reveal>
+		<div class="narrow">
+			<blockquote>
+				<span class="quote-mark" aria-hidden="true">“</span>
+				<p>{home.testimonial.quote}</p>
+				<footer>
+					— {home.testimonial.author}
+					<span>{home.testimonial.role}</span>
+				</footer>
+			</blockquote>
+		</div>
+	</section>
+
+	<section class="section" id="philosophy" data-reveal>
+		<div class="narrow philosophy">
+			<h2 class="section-title">{home.philosophy.title}</h2>
+			<p class="lead">{home.philosophy.body}</p>
+		</div>
+	</section>
+
+	<section class="section cta-section section-band-accent" data-reveal>
+		<div class="narrow">
+			<h2 class="section-title">Feeling uncertain about what comes next?</h2>
+			<p class="lead">I am here to listen. Book a session and bring whatever is on your mind.</p>
+			<div class="actions">
+				<a class="btn btn-primary" href={site.topmate}>Book your session</a>
+				<a class="btn btn-secondary" href="/blog/">Read the blog</a>
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<script define:vars={{ prompts: home.prompts }}>
+	const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+	const hero = document.querySelector("[data-hero]");
+	if (hero instanceof HTMLElement && finePointer && !reduced) {
+		const update = (event) => {
+			const rect = hero.getBoundingClientRect();
+			const x = ((event.clientX - rect.left) / rect.width) * 100;
+			const y = ((event.clientY - rect.top) / rect.height) * 100;
+			hero.style.setProperty("--spot-x", `${x}%`);
+			hero.style.setProperty("--spot-y", `${y}%`);
+		};
+		hero.addEventListener("pointermove", update);
+		hero.addEventListener("pointerleave", () => {
+			hero.style.setProperty("--spot-x", "72%");
+			hero.style.setProperty("--spot-y", "28%");
+		});
+	}
+
+	const rotator = document.querySelector("[data-prompt-rotator]");
+	if (rotator instanceof HTMLElement && Array.isArray(prompts) && prompts.length > 1 && !reduced) {
+		let index = 0;
+		let paused = false;
+		let timer;
+
+		const tick = () => {
+			if (paused) return;
+			index = (index + 1) % prompts.length;
+			rotator.classList.remove("is-swapping");
+			void rotator.offsetWidth;
+			rotator.classList.add("is-swapping");
+			rotator.textContent = prompts[index];
+		};
+
+		const start = () => {
+			timer = window.setInterval(tick, 4000);
+		};
+
+		rotator.addEventListener("mouseenter", () => {
+			paused = true;
+		});
+		rotator.addEventListener("mouseleave", () => {
+			paused = false;
+		});
+		rotator.addEventListener("focus", () => {
+			paused = true;
+		});
+		rotator.addEventListener("blur", () => {
+			paused = false;
+		});
+
+		start();
+	}
+</script>
+
+<style>
+	.hero {
+		position: relative;
+		isolation: isolate;
+		padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(2.5rem, 5vw, 3.5rem);
+		--spot-x: 72%;
+		--spot-y: 28%;
+		background:
+			radial-gradient(ellipse 55% 70% at 92% 35%, var(--color-accent-wash), transparent 60%),
+			radial-gradient(ellipse 45% 55% at 8% 70%, rgb(15 122 110 / 0.05), transparent 55%),
+			var(--color-bg);
+	}
+
+	.hero::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+		background: radial-gradient(
+			circle 28rem at var(--spot-x) var(--spot-y),
+			rgb(15 122 110 / 0.16),
+			transparent 62%
+		);
+		opacity: 0.9;
+		transition: opacity 220ms var(--ease);
+	}
+
+	.hero > * {
+		position: relative;
+		z-index: 1;
+	}
+
+	.hero__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		gap: clamp(1.25rem, 3vw, 2.5rem);
+		align-items: stretch;
+		min-height: min(78vh, 720px);
+	}
+
+	.hero__copy {
+		position: relative;
+		display: flex;
+		align-items: center;
+		border-radius: calc(var(--radius) + 6px);
+		overflow: hidden;
+		background: var(--color-brand);
+		color: var(--color-on-brand);
+		box-shadow: var(--shadow);
+	}
+
+	.hero__copy::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background:
+			radial-gradient(ellipse 80% 70% at 100% 0%, rgb(15 122 110 / 0.35), transparent 55%),
+			linear-gradient(
+				135deg,
+				rgb(11 21 36 / 0.92) 0%,
+				rgb(11 21 36 / 0.78) 55%,
+				rgb(11 21 36 / 0.65) 100%
+			);
+		pointer-events: none;
+	}
+
+	.hero__copy-inner {
+		position: relative;
+		z-index: 1;
+		padding: clamp(1.75rem, 4vw, 3rem);
+	}
+
+	.hero__title {
+		margin: 0;
+		max-width: 14ch;
+		font-size: clamp(2.2rem, 4.8vw, 3.75rem);
+		color: #ffffff;
+	}
+
+	.hero__title::after {
+		content: "";
+		display: block;
+		width: 2.75rem;
+		height: 3px;
+		margin-top: 1rem;
+		border-radius: 999px;
+		background: var(--color-accent);
+	}
+
+	.hero__lead {
+		max-width: 40ch;
+		margin: 1.25rem 0 0;
+		color: rgb(255 255 255 / 0.82);
+	}
+
+	.hero__prompt {
+		margin: 1.15rem 0 0;
+		max-width: 34ch;
+		font-family: var(--font-display);
+		font-size: 1.05rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: 1.4;
+		color: rgb(160 230 214 / 0.95);
+		outline: none;
+	}
+
+	.hero__prompt.is-swapping {
+		animation: prompt-in 480ms var(--ease) both;
+	}
+
+	.hero__media {
+		margin: 0;
+		border-radius: calc(var(--radius) + 6px);
+		overflow: hidden;
+		box-shadow: var(--shadow);
+		background: var(--color-sunken);
+		min-height: 280px;
+	}
+
+	.hero__media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 70% 18%;
+		animation: soft-float 7s ease-in-out infinite;
+	}
+
+	.intro {
+		max-width: 46rem;
+		margin-top: 1rem;
+	}
+
+	.pillars {
+		list-style: none;
+		padding: 0;
+		margin: 2.5rem 0 0;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.5rem 2rem;
+	}
+
+	.pillars li {
+		padding-left: 1rem;
+		border-left: 2px solid var(--color-accent-soft);
+	}
+
+	.pillar-num {
+		display: block;
+		margin-bottom: 0.65rem;
+		font-family: var(--font-display);
+		font-size: 0.95rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		color: var(--color-accent);
+	}
+
+	.pillars h3 {
+		margin: 0 0 0.6rem;
+		font-size: 1.5rem;
+	}
+
+	.pillars p {
+		margin: 0;
+		color: var(--color-text-secondary);
+	}
+
+	.quote-section {
+		overflow: hidden;
+	}
+
+	blockquote {
+		position: relative;
+		margin: 0;
+	}
+
+	.quote-mark {
+		position: absolute;
+		top: -0.35em;
+		left: -0.08em;
+		font-family: var(--font-display);
+		font-size: clamp(5rem, 14vw, 8.5rem);
+		font-weight: 700;
+		line-height: 0.8;
+		color: var(--color-accent);
+		opacity: 0.22;
+		pointer-events: none;
+		user-select: none;
+	}
+
+	blockquote p {
+		position: relative;
+		margin: 0;
+		padding-top: 1.5rem;
+		font-family: var(--font-display);
+		font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+		line-height: 1.4;
+		letter-spacing: -0.02em;
+	}
+
+	blockquote footer {
+		margin-top: 1.5rem;
+		color: var(--color-muted);
+		font-size: 0.95rem;
+	}
+
+	blockquote footer span {
+		display: block;
+	}
+
+	.philosophy .section-title {
+		margin-bottom: 1rem;
+	}
+
+	.cta-section {
+		text-align: center;
+	}
+
+	.cta-section .section-title::after {
+		margin-inline: auto;
+	}
+
+	.cta-section .lead {
+		margin-inline: auto;
+		max-width: 36rem;
+	}
+
+	.cta-section .actions {
+		justify-content: center;
+		margin-top: 1.5rem;
+	}
+
+	@media (max-width: 900px) {
+		.hero__grid,
+		.pillars {
+			grid-template-columns: 1fr;
+		}
+
+		.hero__grid {
+			min-height: 0;
+		}
+
+		.hero__media {
+			aspect-ratio: 4 / 5;
+			max-height: 520px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero::before {
+			display: none;
+		}
+
+		.hero__media img,
+		.hero__prompt.is-swapping {
+			animation: none;
+		}
+	}
+
+	@media (pointer: coarse) {
+		.hero::before {
+			display: none;
+		}
+	}
+</style>

@@ -1,0 +1,190 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+function cleanDescription(title: string, description?: string) {
+	if (!description) return "";
+	let text = description.trim();
+	if (text.toLowerCase().startsWith(title.toLowerCase())) {
+		text = text.slice(title.length).trim();
+	}
+	return text;
+}
+---
+
+<BaseLayout
+	title="Blog"
+	description="Reflections on clarity, founding, parenting, and living with intention."
+>
+	<section class="blog">
+		<div class="narrow blog-shell">
+			<header class="blog-intro" data-reveal>
+				<h1 class="blog-title">Notes on clarity and becoming</h1>
+				<p class="lead">
+					Your potential is limitless. Every day is a new chance to step closer to the life you
+					envision.
+				</p>
+				<button type="button" class="btn btn-secondary surprise-btn" data-surprise>
+					Surprise me
+				</button>
+			</header>
+
+			<ul class="blog-list">
+				{
+					posts.map((post, index) => {
+						const excerpt = cleanDescription(post.data.title, post.data.description);
+						return (
+							<li data-reveal style={`--reveal-delay: ${Math.min(index, 8) * 40}ms`}>
+								<a href={`/${post.id}/`} class="blog-item">
+									<time datetime={post.data.pubDate.toISOString()}>
+										{post.data.pubDate.toLocaleDateString("en-IN", {
+											year: "numeric",
+											month: "short",
+											day: "numeric",
+										})}
+									</time>
+									<span class="blog-item__title">{post.data.title}</span>
+									{excerpt && <span class="blog-item__excerpt">{excerpt}</span>}
+									<span class="blog-item__more">Read full story</span>
+								</a>
+							</li>
+						);
+					})
+				}
+			</ul>
+		</div>
+	</section>
+</BaseLayout>
+
+<script define:vars={{ postUrls: posts.map((post) => `/${post.id}/`) }}>
+	const button = document.querySelector("[data-surprise]");
+	if (button instanceof HTMLButtonElement && Array.isArray(postUrls) && postUrls.length) {
+		button.addEventListener("click", () => {
+			const pick = postUrls[Math.floor(Math.random() * postUrls.length)];
+			window.location.href = pick;
+		});
+	}
+</script>
+
+<style>
+	.blog {
+		padding-block: clamp(3.5rem, 8vw, 5.5rem) clamp(4.5rem, 10vw, 7rem);
+	}
+
+	.blog-shell {
+		display: grid;
+		gap: clamp(2.5rem, 6vw, 4rem);
+	}
+
+	.blog-intro {
+		margin: 0;
+		padding: 0;
+	}
+
+	.blog-title {
+		margin: 0;
+		font-size: clamp(2.5rem, 6vw, 4.25rem);
+	}
+
+	.blog-title::after {
+		content: "";
+		display: block;
+		width: 2.75rem;
+		height: 3px;
+		margin-top: 0.85rem;
+		border-radius: 999px;
+		background: var(--color-accent);
+	}
+
+	.blog-intro .lead {
+		margin: 1.1rem 0 0;
+	}
+
+	.surprise-btn {
+		margin-top: 1.25rem;
+	}
+
+	.surprise-btn:hover {
+		animation: btn-wiggle 420ms ease-in-out;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.surprise-btn:hover {
+			animation: none;
+		}
+	}
+
+	.blog-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		width: 100%;
+	}
+
+	.blog-list li {
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.blog-list li:last-child {
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.blog-item {
+		display: grid;
+		gap: 0.55rem;
+		margin: 0;
+		padding-block: 1.5rem;
+		padding-inline: 0;
+		width: 100%;
+		text-decoration: none;
+		color: inherit;
+		justify-items: start;
+	}
+
+	.blog-item:hover .blog-item__title {
+		color: var(--color-accent);
+	}
+
+	.blog-item:hover .blog-item__more {
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	.blog-item time {
+		font-size: 0.9rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+		font-weight: 600;
+	}
+
+	.blog-item__title {
+		font-family: var(--font-display);
+		font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+		font-weight: 600;
+		letter-spacing: -0.03em;
+		line-height: 1.2;
+		color: var(--color-text);
+	}
+
+	.blog-item__excerpt {
+		color: var(--color-text-secondary);
+		line-height: 1.6;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.blog-item__more {
+		font-size: 1rem;
+		font-weight: 700;
+		color: var(--color-accent);
+	}
+</style>

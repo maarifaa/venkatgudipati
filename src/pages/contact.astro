@@ -1,0 +1,94 @@
+---
+import { getEntry, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+
+const page = await getEntry("pages", "contact");
+if (!page) throw new Error("Missing src/content/pages/contact.md");
+const { Content } = await render(page);
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+	<article class="page">
+		<header class="page-hero">
+			<div class="narrow">
+				<h1 class="page-title">{page.data.title}</h1>
+				{page.data.description && <p class="lead">{page.data.description}</p>}
+			</div>
+		</header>
+		<div class="narrow prose">
+			<Content />
+		</div>
+		<div class="narrow cards">
+			<a class="card" href={site.topmate}>
+				<strong>Book a session</strong>
+				<span>Life clarity, founder mentoring, or parenting conversations on Topmate.</span>
+			</a>
+			<a class="card" href="/coaching/">
+				<strong>Coaching</strong>
+				<span>Learn how one-on-one coaching works and what to expect.</span>
+			</a>
+			<a class="card" href="/training/">
+				<strong>Training</strong>
+				<span>Workshops and facilitation for professional and life skills.</span>
+			</a>
+		</div>
+	</article>
+</BaseLayout>
+
+<style>
+	.page-hero {
+		padding-block: clamp(3.5rem, 8vw, 5.5rem) 1.5rem;
+	}
+
+	.page-title {
+		margin: 0;
+		font-size: clamp(2.4rem, 5.5vw, 4rem);
+	}
+
+	.prose {
+		padding-bottom: 1.5rem;
+	}
+
+	.cards {
+		display: grid;
+		gap: 1rem;
+		padding-bottom: 5rem;
+	}
+
+	.card {
+		display: grid;
+		gap: 0.4rem;
+		padding: 1.25rem 1.35rem;
+		border-radius: var(--radius);
+		background: var(--color-surface);
+		box-shadow: inset 0 0 0 1px var(--color-border);
+		text-decoration: none;
+		transition:
+			box-shadow 180ms var(--ease),
+			transform 180ms var(--ease),
+			background 180ms var(--ease);
+	}
+
+	.card:hover {
+		transform: translateY(-2px);
+		background: color-mix(in srgb, var(--color-accent-wash) 70%, var(--color-surface));
+		box-shadow:
+			inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 35%, transparent),
+			var(--shadow);
+	}
+
+	.card strong {
+		font-family: var(--font-display);
+		font-size: 1.35rem;
+		font-weight: 600;
+	}
+
+	.card:hover strong {
+		color: var(--color-accent);
+	}
+
+	.card span {
+		color: var(--color-text-secondary);
+	}
+</style>

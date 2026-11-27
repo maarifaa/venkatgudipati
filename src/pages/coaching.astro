@@ -1,0 +1,81 @@
+---
+import { getEntry, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+
+const page = await getEntry("pages", "coaching");
+if (!page) throw new Error("Missing src/content/pages/coaching.md");
+const { Content } = await render(page);
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+	<article class="page">
+		<header class="page-hero">
+			<div class="narrow">
+				<h1 class="page-title">{page.data.title}</h1>
+				{page.data.description && <p class="lead">{page.data.description}</p>}
+				<div class="actions">
+					<a class="btn btn-primary" href={site.topmate}>Book your session</a>
+				</div>
+			</div>
+		</header>
+		<div class="narrow prose">
+			<Content />
+		</div>
+		<div class="narrow page-cta">
+			<a class="btn btn-primary" href={site.topmate}>Ready to begin? Book a session</a>
+		</div>
+	</article>
+</BaseLayout>
+
+<style>
+	.page-hero {
+		padding-block: clamp(3.5rem, 8vw, 5.5rem) 2rem;
+	}
+
+	.page-title {
+		margin: 0;
+		font-size: clamp(2.4rem, 5.5vw, 4rem);
+		max-width: 16ch;
+	}
+
+	.actions {
+		margin-top: 1.5rem;
+	}
+
+	.prose {
+		padding-bottom: 2rem;
+	}
+
+	.page-cta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 1rem;
+		padding-block: 2rem 5rem;
+		border-top: 1px solid var(--color-border);
+		background:
+			radial-gradient(ellipse 70% 80% at 0% 100%, var(--color-accent-wash), transparent 55%);
+	}
+</style>
+
+<style is:global>
+	.prose h2 {
+		margin-top: 2.25rem;
+		font-size: clamp(1.6rem, 3vw, 2.1rem);
+	}
+
+	.prose h3 {
+		margin-top: 1.75rem;
+		font-size: 1.35rem;
+	}
+
+	.prose p,
+	.prose li {
+		color: var(--color-text-secondary);
+	}
+
+	.prose ul {
+		padding-left: 1.15rem;
+	}
+</style>

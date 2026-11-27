@@ -1,0 +1,283 @@
+---
+import { site } from "../data/site";
+import "../styles/global.css";
+
+interface Props {
+	title?: string;
+	description?: string;
+	canonical?: string;
+	ogType?: "website" | "article";
+	ogImage?: string;
+	publishedTime?: Date;
+	modifiedTime?: Date;
+	jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+	title,
+	description = "Venkat Gudipati — your listening partner, coach, and catalyst.",
+	canonical,
+	ogType = "website",
+	ogImage = site.portrait,
+	publishedTime,
+	modifiedTime,
+	jsonLd,
+} = Astro.props;
+
+const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site.url).toString();
+const year = new Date().getFullYear();
+const twitterCard = ogImage ? "summary_large_image" : "summary";
+
+const personSchema = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: site.name,
+	url: site.url,
+	image: site.portrait,
+	description:
+		"Listening partner, coach, and catalyst for founders, professionals in transition, and anyone ready to redefine happiness from within. Founder of Maarifaa.",
+	jobTitle: "Coach and Founder",
+	sameAs: [site.topmate, site.maarifaa],
+};
+
+const websiteSchema = {
+	"@context": "https://schema.org",
+	"@type": "WebSite",
+	name: site.name,
+	url: site.url,
+	description,
+	publisher: {
+		"@type": "Person",
+		name: site.name,
+		url: site.url,
+	},
+};
+
+const schemas = [personSchema, websiteSchema, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{pageTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content={ogType} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:site_name" content={site.name} />
+		<meta property="og:locale" content="en_IN" />
+		{ogImage && <meta property="og:image" content={ogImage} />}
+		{
+			ogType === "article" && publishedTime && (
+				<meta property="article:published_time" content={publishedTime.toISOString()} />
+			)
+		}
+		{
+			ogType === "article" && modifiedTime && (
+				<meta property="article:modified_time" content={modifiedTime.toISOString()} />
+			)
+		}
+		<meta name="twitter:card" content={twitterCard} />
+		<meta name="twitter:title" content={pageTitle} />
+		<meta name="twitter:description" content={description} />
+		{ogImage && <meta name="twitter:image" content={ogImage} />}
+		{
+			schemas.map((schema) => (
+				<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+			))
+		}
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to content</a>
+		<header class="site-header">
+			<div class="container site-header__inner">
+				<a class="brand" href="/">{site.name}</a>
+				<nav class="nav" aria-label="Primary">
+					{
+						site.nav.map((item) => (
+							<a href={item.href} class:list={[{ active: Astro.url.pathname.startsWith(item.href) }]}>
+								{item.label}
+							</a>
+						))
+					}
+					<a class="btn btn-primary nav-cta" href={site.topmate}>Book your session</a>
+				</nav>
+			</div>
+		</header>
+
+		<main id="main">
+			<slot />
+		</main>
+
+		<footer class="site-footer">
+			<div class="container site-footer__grid">
+				<p class="footer-copy">© {year} {site.name}</p>
+				<div class="footer-links">
+					{
+						site.nav.map((item) => (
+							<a href={item.href}>{item.label}</a>
+						))
+					}
+					<a href="/contact/">Contact</a>
+					<a href={site.topmate}>Book a session</a>
+				</div>
+			</div>
+		</footer>
+		<script>
+			import "../scripts/delight";
+		</script>
+	</body>
+</html>
+
+<style>
+	.skip {
+		position: absolute;
+		left: -999px;
+		top: 0;
+		background: var(--color-brand);
+		color: var(--color-on-brand);
+		padding: 0.5rem 1rem;
+		z-index: 100;
+	}
+
+	.skip:focus {
+		left: var(--gutter);
+		top: 0.75rem;
+	}
+
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 20;
+		backdrop-filter: blur(14px);
+		background: rgb(243 246 250 / 0.9);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.site-header__inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-height: 4.25rem;
+	}
+
+	.brand {
+		font-family: var(--font-display);
+		font-size: 1.35rem;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		text-decoration: none;
+	}
+
+	.nav {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 0.35rem 1rem;
+	}
+
+	.nav a:not(.btn) {
+		position: relative;
+		text-decoration: none;
+		color: var(--color-text-secondary);
+		font-weight: 500;
+		transition: color 180ms var(--ease);
+	}
+
+	.nav a:not(.btn)::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -0.2em;
+		height: 2px;
+		border-radius: 999px;
+		background: var(--color-accent);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 220ms var(--ease);
+	}
+
+	.nav a:not(.btn):hover,
+	.nav a.active {
+		color: var(--color-accent);
+	}
+
+	.nav a:not(.btn):hover::after,
+	.nav a.active::after {
+		transform: scaleX(1);
+	}
+
+	.site-footer {
+		position: relative;
+		padding-block: 3.5rem 2rem;
+		border-top: 1px solid var(--color-border);
+		background:
+			linear-gradient(var(--color-accent) 0 0) top / 100% 2px no-repeat,
+			color-mix(in srgb, var(--color-sunken) 70%, transparent);
+	}
+
+	.site-footer__grid {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem 2rem;
+	}
+
+	.footer-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.25rem;
+	}
+
+	.footer-links a {
+		text-decoration: none;
+		color: var(--color-text-secondary);
+	}
+
+	.footer-links a:hover {
+		color: var(--color-accent);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.nav a:not(.btn)::after {
+			transition: none;
+		}
+	}
+
+	.footer-copy {
+		margin: 0;
+		color: var(--color-text-secondary);
+		font-size: inherit;
+		line-height: 1.4;
+	}
+
+	@media (max-width: 720px) {
+		.site-header__inner {
+			flex-direction: column;
+			align-items: flex-start;
+			padding-block: 0.85rem;
+		}
+
+		.nav-cta {
+			width: 100%;
+		}
+	}
+</style>
