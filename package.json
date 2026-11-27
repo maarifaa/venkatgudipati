@@ -6,11 +6,15 @@
   "scripts": {
     "dev": "astro dev --host 127.0.0.1 --port 4321",
     "build": "astro build",
-    "preview": "astro preview",
-    "import:posts": "node scripts/import-posts.mjs"
+    "preview": "astro build && wrangler dev",
+    "import:posts": "node scripts/import-posts.mjs",
+    "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
     "astro": "^5.14.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.0"
   }
 }
