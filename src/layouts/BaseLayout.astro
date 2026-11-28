@@ -104,10 +104,20 @@ const schemas = [personSchema, websiteSchema, ...(jsonLd ? (Array.isArray(jsonLd
 	</head>
 	<body>
 		<a class="skip" href="#main">Skip to content</a>
-		<header class="site-header">
+		<header class="site-header" data-site-header>
 			<div class="container site-header__inner">
 				<a class="brand" href="/">{site.name}</a>
-				<nav class="nav" aria-label="Primary">
+				<button
+					type="button"
+					class="nav-toggle"
+					data-nav-toggle
+					aria-expanded="false"
+					aria-controls="site-nav"
+					aria-label="Open menu"
+				>
+					<span class="nav-toggle__bars" aria-hidden="true"></span>
+				</button>
+				<nav id="site-nav" class="nav" aria-label="Primary" data-site-nav>
 					{
 						site.nav.map((item) => (
 							<a href={item.href} class:list={[{ active: Astro.url.pathname.startsWith(item.href) }]}>
@@ -140,6 +150,8 @@ const schemas = [personSchema, websiteSchema, ...(jsonLd ? (Array.isArray(jsonLd
 		</footer>
 		<script>
 			import "../scripts/delight";
+			import { initMobileNav } from "../scripts/nav";
+			initMobileNav();
 		</script>
 	</body>
 </html>
@@ -173,7 +185,8 @@ const schemas = [personSchema, websiteSchema, ...(jsonLd ? (Array.isArray(jsonLd
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 1rem;
+		flex-wrap: wrap;
+		gap: 0.75rem 1rem;
 		min-height: 4.25rem;
 	}
 
@@ -183,6 +196,75 @@ const schemas = [personSchema, websiteSchema, ...(jsonLd ? (Array.isArray(jsonLd
 		font-weight: 600;
 		letter-spacing: -0.02em;
 		text-decoration: none;
+	}
+
+	.nav-toggle {
+		display: none;
+		align-items: center;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		margin: 0;
+		padding: 0;
+		border: 1px solid var(--color-border);
+		border-radius: 0.65rem;
+		background: var(--color-surface);
+		color: var(--color-brand);
+		cursor: pointer;
+		transition:
+			background 180ms var(--ease),
+			border-color 180ms var(--ease);
+	}
+
+	.nav-toggle:hover {
+		border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-border));
+		background: var(--color-accent-wash);
+	}
+
+	.nav-toggle__bars,
+	.nav-toggle__bars::before,
+	.nav-toggle__bars::after {
+		display: block;
+		width: 1.15rem;
+		height: 2px;
+		border-radius: 999px;
+		background: currentColor;
+		transition:
+			transform 220ms var(--ease),
+			opacity 180ms var(--ease);
+	}
+
+	.nav-toggle__bars {
+		position: relative;
+	}
+
+	.nav-toggle__bars::before,
+	.nav-toggle__bars::after {
+		content: "";
+		position: absolute;
+		left: 0;
+	}
+
+	.nav-toggle__bars::before {
+		top: -6px;
+	}
+
+	.nav-toggle__bars::after {
+		top: 6px;
+	}
+
+	.site-header.is-nav-open .nav-toggle__bars {
+		background: transparent;
+	}
+
+	.site-header.is-nav-open .nav-toggle__bars::before {
+		top: 0;
+		transform: rotate(45deg);
+	}
+
+	.site-header.is-nav-open .nav-toggle__bars::after {
+		top: 0;
+		transform: rotate(-45deg);
 	}
 
 	.nav {
@@ -261,7 +343,10 @@ const schemas = [personSchema, websiteSchema, ...(jsonLd ? (Array.isArray(jsonLd
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.nav a:not(.btn)::after {
+		.nav a:not(.btn)::after,
+		.nav-toggle__bars,
+		.nav-toggle__bars::before,
+		.nav-toggle__bars::after {
 			transition: none;
 		}
 	}
@@ -274,14 +359,38 @@ const schemas = [personSchema, websiteSchema, ...(jsonLd ? (Array.isArray(jsonLd
 	}
 
 	@media (max-width: 720px) {
-		.site-header__inner {
+		.nav-toggle {
+			display: inline-flex;
+			margin-left: auto;
+		}
+
+		.nav {
+			display: none;
 			flex-direction: column;
-			align-items: flex-start;
-			padding-block: 0.85rem;
+			align-items: stretch;
+			flex-basis: 100%;
+			gap: 0.15rem;
+			padding: 0.35rem 0 0.85rem;
+			border-top: 1px solid var(--color-border);
+		}
+
+		.site-header.is-nav-open .nav {
+			display: flex;
+		}
+
+		.nav a:not(.btn) {
+			padding: 0.85rem 0.15rem;
+			font-size: 1.05rem;
+		}
+
+		.nav a:not(.btn)::after {
+			display: none;
 		}
 
 		.nav-cta {
 			width: 100%;
+			margin-top: 0.5rem;
+			justify-content: center;
 		}
 	}
 </style>
