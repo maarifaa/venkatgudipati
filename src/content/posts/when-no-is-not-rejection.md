@@ -2,6 +2,7 @@
 title: "When “No” Is Not Rejection"
 description: "When a “No” Is Not Rejection: How We Complicate Love Between Parents and Children In relationships, especially within families, a simple “no” often becomes something far heavier than it is. When someone says no to our re"
 pubDate: 2026-01-28T10:02:29.000Z
+image: "/uploads/2026/01/ian-keefe-NBQhCKtg_9Y-unsplash-scaled.jpg"
 ---
 
 ## When a “No” Is Not Rejection: How We Complicate Love Between Parents and Children

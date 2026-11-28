@@ -2,6 +2,7 @@
 title: "Sometimes the Best Way to Move Forward Is to Step Back and Trust the Process"
 description: "As a founder, there comes a time when everything feels like it’s falling apart. The business that once excited you now feels like a burden. Revenue is low, investors are not responding, customers are leaving, and nothing"
 pubDate: 2025-02-14T09:08:38.000Z
+image: "/uploads/2025/02/Pause.png"
 ---
 
 As a founder, there comes a time when everything feels like it’s falling apart. The business that once excited you now feels like a burden. Revenue is low, investors are not responding, customers are leaving, and nothing seems to be working. You start questioning your decisions, your vision, and even yourself.

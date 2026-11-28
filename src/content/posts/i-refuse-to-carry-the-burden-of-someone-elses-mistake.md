@@ -2,6 +2,7 @@
 title: "I Refuse to Carry the Burden of Someone Else’s Mistake"
 description: "There are moments in life that do not announce themselves as turning points.They arrive disguised as pain, as injustice, as misunderstanding.And yet, in those moments, a life quietly chooses its direction. This is the st"
 pubDate: 2026-04-22T13:30:10.000Z
+image: "/uploads/2026/04/treesan-82CH5MVNARU-unsplash.jpg"
 ---
 
 There are moments in life that do not announce themselves as turning points.

@@ -2,6 +2,10 @@
 dist/
 .astro/
 
+# raw WordPress dump (media lives in public/uploads)
+wp-content-venkatgudipati/
+wp-content-venkatgudipati.zip
+
 # deps
 node_modules/
 node_modules_emdash_bak/

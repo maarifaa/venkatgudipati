@@ -2,6 +2,7 @@
 title: "We Are More Powerful Than the Bad Things That Happen to Us"
 description: "Sometimes a song does more than entertain us. It touches something deep inside and reminds us about the meaning of life. A few years ago, while watching an audition on America’s Got Talent, the world met a remarkable wom"
 pubDate: 2026-03-14T19:08:17.000Z
+image: "/uploads/2026/03/Jane-Nightbird-1.jpg"
 ---
 
 Sometimes a song does more than entertain us. It touches something deep inside and reminds us about the meaning of life.

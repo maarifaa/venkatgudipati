@@ -2,6 +2,7 @@
 title: "Why It’s Time You Drive Your Own Life"
 description: "Recently, I had a deep and honest conversation with a teenage girl and her father. She dreamed of becoming an Aeronautical Engineer her eyes lit up when she spoke about it. But her father, like many well-meaning parents,"
 pubDate: 2025-06-22T04:54:57.000Z
+image: "/uploads/2025/06/pexels-yankrukov-4457992.jpg"
 ---
 
 Recently, I had a deep and honest conversation with a teenage girl and her father. She dreamed of becoming an _Aeronautical Engineer_ her eyes lit up when she spoke about it. But her father, like many well-meaning parents, was worried.

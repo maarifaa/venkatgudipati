@@ -4,8 +4,7 @@ export const site = {
 	url: "https://venkatgudipati.com",
 	topmate: "https://topmate.io/venkatgudipati",
 	maarifaa: "https://maarifaa.com",
-	portrait:
-		"https://venkatgudipati.com/wp-content/uploads/2025/11/NIK_4783-edited-scaled.jpg",
+	portrait: "/uploads/2025/11/NIK_4783-edited-scaled.jpg",
 	portraitAlt: "Portrait of Venkat Gudipati",
 	nav: [
 		{ label: "Coaching", href: "/coaching/" },

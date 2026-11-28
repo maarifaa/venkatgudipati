@@ -2,6 +2,7 @@
 title: "You Are Not Who You Want to Be. You Are What You Practice."
 description: "There are days when a single sentence changes the way you look at your entire life. Today was one of those days for me. I came across a thought that stopped me in my tracks: “You are not who you want to be. You are what"
 pubDate: 2026-06-27T05:24:03.000Z
+image: "/uploads/2026/07/65b1205f319bb0fbc30583d441cd6551.jpg"
 ---
 
 There are days when a single sentence changes the way you look at your entire life.

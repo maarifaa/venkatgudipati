@@ -2,6 +2,7 @@
 title: "When I Let Go of My Dream for My Son, He Found His Own Wings"
 description: "In my last post, I shared the moment that shook me as a parent—the day my son Pranay finally said the words I never expected: “I’m not meant to be in the Army, Dad. I love art. I just wanted to make you happy.” That hone"
 pubDate: 2025-05-26T23:18:25.000Z
+image: "/uploads/2025/05/church-architecture-blanket-building-161219.jpeg"
 ---
 
 In my last post, I shared the moment that shook me as a parent—the day my son Pranay finally said the words I never expected:

@@ -2,6 +2,7 @@
 title: "Building with Hustle, Heart, and Honest Partnerships"
 description: "During a recent visit to Pune, I reconnected with my former colleague, Amit Sindhikumte. Over the past three years, Amit has built a company that now boasts a turnover of ₹45 crore. His journey is a testament to focused"
 pubDate: 2025-04-17T23:42:08.000Z
+image: "/uploads/2025/04/matt-howard-A4iL43vunlY-unsplash.jpg"
 ---
 
 During a recent visit to Pune, I reconnected with my former colleague, Amit Sindhikumte. Over the past three years, Amit has built a company that now boasts a turnover of ₹45 crore. His journey is a testament to focused execution and unwavering commitment.​

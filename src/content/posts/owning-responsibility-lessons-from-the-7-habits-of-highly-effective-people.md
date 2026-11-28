@@ -2,6 +2,7 @@
 title: "Owning Responsibility: Lessons from The 7 Habits of Highly Effective People"
 description: "Owning Responsibility: Lessons from “The 7 Habits of Highly Effective People” In a recent conversation with my mentees, we delved into the essence of responsibility—taking ownership of our actions and the outcomes they c"
 pubDate: 2024-11-28T23:11:11.000Z
+image: "/uploads/2024/10/marianne-heino-pV8fZ0qUe84-unsplash.jpg"
 ---
 
 In a recent conversation with my mentees, we delved into the essence of responsibility—taking ownership of our actions and the outcomes they create. This discussion reminded me of the timeless lessons from Dr. Stephen R. Covey’s _The 7 Habits of Highly Effective People_, particularly the first habit: “Be Proactive.”

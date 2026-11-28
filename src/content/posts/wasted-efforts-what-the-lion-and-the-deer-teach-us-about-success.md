@@ -2,6 +2,7 @@
 title: "Wasted Efforts: What the Lion and the Deer Teach Us About Success"
 description: "Wasted Efforts: What the Lion and the Deer Teach Us A friend once shared a powerful story with me. He spoke about a lion chasing a deer and how this chase symbolizes the effort we put into our goals. It got me thinking—h"
 pubDate: 2025-02-03T07:39:12.000Z
+image: "/uploads/2025/02/sam-moghadam-Z4Q9KHw9ofE-unsplash-scaled.jpg"
 ---
 
 ## Wasted Efforts: What the Lion and the Deer Teach Us

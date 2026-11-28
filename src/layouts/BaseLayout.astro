@@ -26,15 +26,18 @@ const {
 
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site.url).toString();
+const absoluteImage = (src: string) =>
+	src.startsWith("http://") || src.startsWith("https://") ? src : new URL(src, site.url).toString();
+const ogImageUrl = ogImage ? absoluteImage(ogImage) : undefined;
 const year = new Date().getFullYear();
-const twitterCard = ogImage ? "summary_large_image" : "summary";
+const twitterCard = ogImageUrl ? "summary_large_image" : "summary";
 
 const personSchema = {
 	"@context": "https://schema.org",
 	"@type": "Person",
 	name: site.name,
 	url: site.url,
-	image: site.portrait,
+	image: absoluteImage(site.portrait),
 	description:
 		"Listening partner, coach, and catalyst for founders, professionals in transition, and anyone ready to redefine happiness from within. Founder of Maarifaa.",
 	jobTitle: "Coach and Founder",
@@ -72,7 +75,7 @@ const schemas = [personSchema, websiteSchema, ...(jsonLd ? (Array.isArray(jsonLd
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:site_name" content={site.name} />
 		<meta property="og:locale" content="en_IN" />
-		{ogImage && <meta property="og:image" content={ogImage} />}
+		{ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
 		{
 			ogType === "article" && publishedTime && (
 				<meta property="article:published_time" content={publishedTime.toISOString()} />
@@ -86,7 +89,7 @@ const schemas = [personSchema, websiteSchema, ...(jsonLd ? (Array.isArray(jsonLd
 		<meta name="twitter:card" content={twitterCard} />
 		<meta name="twitter:title" content={pageTitle} />
 		<meta name="twitter:description" content={description} />
-		{ogImage && <meta name="twitter:image" content={ogImage} />}
+		{ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
 		{
 			schemas.map((schema) => (
 				<script type="application/ld+json" set:html={JSON.stringify(schema)} />

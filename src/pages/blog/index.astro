@@ -40,16 +40,27 @@ function cleanDescription(title: string, description?: string) {
 						return (
 							<li data-reveal style={`--reveal-delay: ${Math.min(index, 8) * 40}ms`}>
 								<a href={`/${post.id}/`} class="blog-item">
-									<time datetime={post.data.pubDate.toISOString()}>
-										{post.data.pubDate.toLocaleDateString("en-IN", {
-											year: "numeric",
-											month: "short",
-											day: "numeric",
-										})}
-									</time>
-									<span class="blog-item__title">{post.data.title}</span>
-									{excerpt && <span class="blog-item__excerpt">{excerpt}</span>}
-									<span class="blog-item__more">Read full story</span>
+									{post.data.image && (
+										<img
+											class="blog-item__thumb"
+											src={post.data.image}
+											alt=""
+											loading="lazy"
+											decoding="async"
+										/>
+									)}
+									<span class="blog-item__body">
+										<time datetime={post.data.pubDate.toISOString()}>
+											{post.data.pubDate.toLocaleDateString("en-IN", {
+												year: "numeric",
+												month: "short",
+												day: "numeric",
+											})}
+										</time>
+										<span class="blog-item__title">{post.data.title}</span>
+										{excerpt && <span class="blog-item__excerpt">{excerpt}</span>}
+										<span class="blog-item__more">Read full story</span>
+									</span>
 								</a>
 							</li>
 						);
@@ -137,14 +148,34 @@ function cleanDescription(title: string, description?: string) {
 
 	.blog-item {
 		display: grid;
-		gap: 0.55rem;
+		grid-template-columns: auto 1fr;
+		gap: 1rem 1.25rem;
+		align-items: start;
 		margin: 0;
 		padding-block: 1.5rem;
 		padding-inline: 0;
 		width: 100%;
 		text-decoration: none;
 		color: inherit;
+	}
+
+	.blog-item:not(:has(.blog-item__thumb)) {
+		grid-template-columns: 1fr;
+	}
+
+	.blog-item__thumb {
+		width: 5.5rem;
+		height: 5.5rem;
+		object-fit: cover;
+		border-radius: calc(var(--radius) - 0.25rem);
+		background: var(--color-sunken);
+	}
+
+	.blog-item__body {
+		display: grid;
+		gap: 0.55rem;
 		justify-items: start;
+		min-width: 0;
 	}
 
 	.blog-item:hover .blog-item__title {
@@ -162,6 +193,13 @@ function cleanDescription(title: string, description?: string) {
 		text-transform: uppercase;
 		color: var(--color-muted);
 		font-weight: 600;
+	}
+
+	@media (max-width: 520px) {
+		.blog-item__thumb {
+			width: 4.25rem;
+			height: 4.25rem;
+		}
 	}
 
 	.blog-item__title {

@@ -2,6 +2,7 @@
 title: "The Life We Were Chosen to Build"
 description: "There are mornings when life becomes quieter than usual. No phone calls.No meetings.No urgency. Just enough silence to hear the conversations happening within ourselves. One such morning, I found myself looking back not"
 pubDate: 2026-08-10T04:57:02.000Z
+image: "/uploads/2026/06/robert-ruggiero-QGDaTk5IsY8-unsplash-scaled.jpg"
 ---
 
 There are mornings when life becomes quieter than usual.

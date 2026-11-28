@@ -2,6 +2,7 @@
 title: "Trust Takes Time: A Founder’s Self-Reflection on Yes, Ownership, and Inner Conflict"
 description: "In the early days of building something meaningful, trust feels like a virtue you should practice generously. When people say, “I believe in what you’re building,” or “I’m happy to support,” it feels natural to open the"
 pubDate: 2025-12-26T07:41:00.000Z
+image: "/uploads/2025/12/pexels-cottonbro-7181902-scaled.jpg"
 ---
 
 In the early days of building something meaningful, trust feels like a virtue you should practice generously.

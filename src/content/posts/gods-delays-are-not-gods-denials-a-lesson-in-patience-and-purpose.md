@@ -2,6 +2,7 @@
 title: "God’s Delays Are Not God’s Denials: A Lesson in Patience and Purpose"
 description: "God’s Delays Are Not God’s Denials “God’s delays are not God’s denials.”I first came across this beautiful line in Tony Robbins’ Awaken the Giant Within.It stayed with me ever since — not just as a comforting thought, bu"
 pubDate: 2025-04-12T20:06:51.000Z
+image: "/uploads/2025/04/greg-rakozy-oMpAz-DN-9I-unsplash.jpg"
 ---
 
 ## God’s Delays Are Not God’s Denials

@@ -2,6 +2,7 @@
 title: "Navigating Turbulence: The Perils of Fear-Driven Decisions and the Power of Bootstrapping"
 description: "In the life of a business, challenges are inevitable. They test the resilience, clarity, and resolve of the leadership team. However, when turbulence strikes, it’s easy to slip into survival mode, making decisions driven"
 pubDate: 2025-01-25T12:17:08.000Z
+image: "/uploads/2025/01/175.jpg"
 ---
 
 In the life of a business, challenges are inevitable. They test the resilience, clarity, and resolve of the leadership team. However, when turbulence strikes, it’s easy to slip into survival mode, making decisions driven by fear rather than strategic intent. This behavior, often termed “reactionary decision-making,” can lead a business astray, causing more harm than the turbulence itself.

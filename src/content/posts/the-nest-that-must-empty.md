@@ -2,6 +2,7 @@
 title: "The Nest That Must Empty"
 description: "Every year, nature performs the same miracle. A pair of birds spends weeks searching for the right place. They gather tiny twigs, dry grass, soft feathers, and patiently build a nest. They protect it from wind, rain, and"
 pubDate: 2026-08-06T15:33:34.000Z
+image: "/uploads/2026/08/pexels-jplenio-1642770.jpg"
 ---
 
 Every year, nature performs the same miracle.

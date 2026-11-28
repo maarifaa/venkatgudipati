@@ -2,6 +2,7 @@
 title: "The 300 Days Nobody Talks About"
 description: "Today, while listening to a podcast featuring actor Satya Dev, I came across a lesson that stopped me in my tracks. He was sharing a conversation with Mega Star Chiranjeevi. Mega Star Chiranjeevi told him something along"
 pubDate: 2026-05-31T06:06:41.000Z
+image: "/uploads/2026/05/annie-spratt-BH8-YFSNEIw-unsplash-scaled.jpg"
 ---
 
 Today, while listening to a podcast featuring actor Satya Dev, I came across a lesson that stopped me in my tracks.

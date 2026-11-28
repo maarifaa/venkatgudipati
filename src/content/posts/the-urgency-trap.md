@@ -2,6 +2,7 @@
 title: "The Urgency Trap"
 description: ": Why Founders Feel the Need to “Go Big” and How to Overcome It As entrepreneurs, we often fall into the trap of urgency. I’m currently experiencing it myself—a feeling that I need to make things bigger, more complicated"
 pubDate: 2024-10-22T01:27:17.000Z
+image: "/uploads/2024/10/59.jpg"
 ---
 
 ## The Urgency Trap: Why Founders Feel the Need to "Go Big" and How to Overcome It

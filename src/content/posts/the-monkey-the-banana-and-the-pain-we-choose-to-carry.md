@@ -2,6 +2,7 @@
 title: "Letting Go Before It’s Too Late"
 description: "A lesson from my father I almost missed, until I learned to listen with love. In 2010, I walked into a Landmark Education session thinking I was just going to improve as a leader. What I walked away with instead was a li"
 pubDate: 2025-06-02T01:47:44.000Z
+image: "/uploads/2025/06/Monkey-and-pain.avif"
 ---
 
 _A lesson from my father I almost missed, until I learned to listen with love._

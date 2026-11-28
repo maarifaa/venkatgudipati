@@ -2,6 +2,7 @@
 title: "When My Son Said: I Just Wanted You to Be Happy"
 description: "A father’s confession. A child’s truth. And a wake-up call for every parent. I thought I was being a good parent. I had a dream — not for me, but for him.That he’d wear the uniform. Serve the nation. Become an Indian Arm"
 pubDate: 2025-05-26T09:51:54.000Z
+image: "/uploads/2025/05/pexels-kindelmedia-8550837.jpg"
 ---
 
 A father’s confession. A child’s truth. And a wake-up call for every parent.

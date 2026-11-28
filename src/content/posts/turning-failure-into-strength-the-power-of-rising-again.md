@@ -2,6 +2,7 @@
 title: "“Turning Failure into Strength: The Power of Rising Again”"
 description: "Today, I had an insightful conversation with one of my mentees who, like many of us, was facing a fear of failure. Her worry was about falling short, and she asked for guidance on how to handle this fear so she could mov"
 pubDate: 2024-10-30T01:09:04.000Z
+image: "/uploads/2024/10/pexels-karina-lysenko-775004911-19572098-scaled.jpg"
 ---
 
 Today, I had an insightful conversation with one of my mentees who, like many of us, was facing a fear of failure. Her worry was about falling short, and she asked for guidance on how to handle this fear so she could move forward without it holding her back. I shared something I’ve come to believe deeply through my own journey: _Fear is a natural part of life, but how we respond to it is what truly matters._

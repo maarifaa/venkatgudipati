@@ -2,6 +2,7 @@
 title: "Relationships Are Mutual"
 description: ". Own Them Before You Lose Them There are two words that have the power to completely transform our relationships—Thank You and Sorry.We all know this.But very few of us practice it with the depth and sincerity our relat"
 pubDate: 2025-11-17T11:33:41.000Z
+image: "/uploads/2025/11/woman-carry-her-pet-hugging-up-sky-scaled.jpg"
 ---
 
 ## Relationships Are Mutual. Own Them Before You Lose Them

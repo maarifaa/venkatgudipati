@@ -2,6 +2,7 @@
 title: "The Hardest Person to Question Was Myself"
 description: "Over the past few days, life taught me a lesson I wasn’t expecting. It wasn’t a lesson from a book, a business meeting, or a stage where I was speaking. It came quietly, through observing people, listening to conversatio"
 pubDate: 2026-07-28T12:08:37.000Z
+image: "/uploads/2026/08/pexels-dabatepatfotos-46446051-7581966.jpg"
 ---
 
 Over the past few days, life taught me a lesson I wasn’t expecting.

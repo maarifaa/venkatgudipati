@@ -2,6 +2,7 @@
 title: "Don’t Confuse Your Children"
 description: "In my previous article addressed to young people, I shared a simple yet uncomfortable message: “Don’t convince your parents.”That message came from listening deeply to many young minds who are confused, anxious, and emot"
 pubDate: 2026-01-21T08:29:53.000Z
+image: "/uploads/2026/01/daughter-ignoring-her-mother-after-argument-living-room-scaled.jpg"
 ---
 
 

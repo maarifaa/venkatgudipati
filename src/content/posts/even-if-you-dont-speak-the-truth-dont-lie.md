@@ -2,6 +2,7 @@
 title: "Even If You Don’t Speak the Truth, Don’t Lie"
 description: "A few days ago, I had an incredible journey, 600 kilometers of non-stop learning from Mr. Natarajan a 71-year-old wise man. His energy, clarity of thought, and wisdom were truly inspiring. He drove from Hyderabad to Bang"
 pubDate: 2025-04-03T05:27:10.000Z
+image: "/uploads/2025/04/christina-langford-miller-qOLIDQ0a0TU-unsplash.jpg"
 ---
 
 A few days ago, I had an incredible journey, 600 kilometers of non-stop learning from Mr. Natarajan a 71-year-old wise man. His energy, clarity of thought, and wisdom were truly inspiring. He drove from Hyderabad to Bangalore with only two short meal breaks, demonstrating endurance, focus, and a zest for life that left me in awe.

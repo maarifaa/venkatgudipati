@@ -2,6 +2,7 @@
 title: "Don’t Convince Your Parents"
 description: "Over the last few years, there is one statement I have repeatedly shared with teenagers and young adults during my coaching conversations: “Don’t convince your parents.” At first, this sounds counterintuitive—almost rebe"
 pubDate: 2026-01-15T05:09:22.000Z
+image: "/uploads/2026/01/pexels-rdne-8489622-scaled.jpg"
 ---
 
 Over the last few years, there is one statement I have repeatedly shared with teenagers and young adults during my coaching conversations:

@@ -2,6 +2,7 @@
 title: "Rethinking Rigid Processes: Building Systems That Empower People"
 description: "IntroductionMany founders believe that strict processes and tight controls are essential for employee productivity and organizational success. This “control-centric management” mindset views employees as resources to be"
 pubDate: 2025-01-20T02:00:06.000Z
+image: "/uploads/2025/01/jason-goodman-Oalh2MojUuk-unsplash.jpg"
 ---
 
 Introduction

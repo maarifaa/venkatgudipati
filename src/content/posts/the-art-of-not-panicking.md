@@ -2,6 +2,7 @@
 title: "The Art of Not Panicking"
 description: "Some lessons in entrepreneurship are not found in books. They are learned from the people who walk beside us. Building Maarifaa has been one of the most exciting and challenging journeys of my life. It has taught me abou"
 pubDate: 2026-11-23T04:43:37.000Z
+image: "/uploads/2026/09/NewsLetter-29.png"
 ---
 
 Building Maarifaa has been one of the most exciting and challenging journeys of my life. It has taught me about business, people, partnerships, persistence and, more importantly, myself.
